@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WildIndia — Wildlife Sighting Tracker</title>
+
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="header">
+    <div class="header-brand">
+        <span class="header-icon">🦁</span>
+        <span class="header-title">WildIndia</span>
+        <span class="header-subtitle">Citizen Wildlife Tracker</span>
+    </div>
+    <div class="stats-strip" id="statsStrip">
+        <div class="stat-item">
+            <span class="stat-value" id="statTotal">—</span>
+            <span class="stat-label">Sightings</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+            <span class="stat-value" id="statSpecies">—</span>
+            <span class="stat-label">Species</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+            <span class="stat-value" id="statLocation">—</span>
+            <span class="stat-label">Top Location</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+            <span class="stat-value" id="statLast">—</span>
+            <span class="stat-label">Last Sighted</span>
+        </div>
+    </div>
+</header>
+
+<!-- MAIN LAYOUT -->
+<div class="main-layout">
+
+    <!-- LEFT PANEL — Form -->
+    <aside class="side-panel">
+        <h2 class="panel-title">Log a Sighting</h2>
+
+        <div class="form-group">
+            <label class="form-label">Species Name *</label>
+            <input type="text" id="speciesName" class="form-input"
+                   placeholder="e.g. Bengal Tiger" />
+        </div>
+
+        <div class="form-group">
+            <label class="form-label">Common / Local Name</label>
+            <input type="text" id="commonName" class="form-input"
+                   placeholder="e.g. Bagh" />
+        </div>
+
+        <div class="form-group">
+            <label class="form-label">Location Name *</label>
+            <input type="text" id="locationName" class="form-input"
+                   placeholder="e.g. Tadoba, Sundarbans" />
+        </div>
+
+        <div class="form-row">
+            <div class="form-group half">
+                <label class="form-label">Latitude *</label>
+                <input type="number" id="latitude" class="form-input"
+                       placeholder="20.1734" step="0.0001" />
+            </div>
+            <div class="form-group half">
+                <label class="form-label">Longitude *</label>
+                <input type="number" id="longitude" class="form-input"
+                       placeholder="79.3295" step="0.0001" />
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label class="form-label">Date Sighted *</label>
+            <input type="date" id="sightingDate" class="form-input" />
+        </div>
+
+        <div class="form-group">
+            <label class="form-label">What did you observe?</label>
+            <textarea id="description" class="form-input form-textarea"
+                      placeholder="Describe the sighting — behaviour, time of day, number of individuals..."></textarea>
+        </div>
+
+        <button id="submitBtn" class="submit-btn" onclick="submitSighting()">
+            Log Sighting
+        </button>
+
+        <div id="formStatus" class="form-status"></div>
+
+        <div class="latlong-helper">
+            <span class="helper-icon">💡</span>
+            <span>Need coordinates? <a href="https://www.latlong.net/convert-address-to-lat-long.html"
+                                       target="_blank" class="helper-link">Look up lat/long here</a></span>
+        </div>
+    </aside>
+
+    <!-- CENTER — Map -->
+    <main class="map-container">
+        <div id="map"></div>
+    </main>
+
+</div>
+
+<!-- Leaflet JS -->
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+<script src="app.js"></script>
+</body>
+</html>
